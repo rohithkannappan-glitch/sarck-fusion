@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: #C9A455;
+  color: #0E1F17;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C9A455;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-glass;
+  }
+
+  .glass-light {
+    @apply bg-ink/[0.03] backdrop-blur-xl border border-ink/[0.08];
+  }
+
+  .eyebrow {
+    @apply text-gold text-xs tracking-[0.25em] uppercase font-semibold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-ink font-body font-semibold rounded-full transition-all duration-300 hover:bg-mist hover:shadow-[0_0_0_1px_rgba(201,164,85,0.4)] hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 border border-mist/25 text-mist font-body font-semibold rounded-full transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+
+  .section-pad {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+}
+
+/* Reveal-on-scroll: toggled via IntersectionObserver in useReveal hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
