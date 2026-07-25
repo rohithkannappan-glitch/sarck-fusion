@@ -16,12 +16,16 @@ export default function Footer() {
     <footer className="bg-forest border-t border-white/[0.06]">
       <div className="section-pad !py-16 grid md:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-12">
         <div>
-          <span className="font-display text-2xl text-mist">
-            Sarck <span className="text-gold italic">Fusion</span>
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="w-12 h-12 rounded-full bg-mist p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+              <img src="/logo.jpg" alt="Sarck Fusion Private Limited" className="w-full h-full object-contain rounded-full" />
+            </span>
+            <span className="font-display text-2xl text-mist">
+              Sarck <span className="text-gold italic">Fusion</span>
+            </span>
+          </div>
           <p className="mt-4 text-sage text-sm leading-relaxed max-w-xs">
-            Growing Health. Cultivating Trust. Inspiring Sustainable Agriculture — from the
-            hills of the Nilgiris.
+            Together We Grow, Together We Prosper — from the hills of the Nilgiris.
           </p>
         </div>
 
@@ -30,6 +34,9 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-sage">
             <li><Link to="/about" className="hover:text-gold transition-colors">About Us</Link></li>
             <li><Link to="/products" className="hover:text-gold transition-colors">Products</Link></li>
+            <li><Link to="/order" className="hover:text-gold transition-colors">Place an Order</Link></li>
+            <li><Link to="/blog" className="hover:text-gold transition-colors">Blog</Link></li>
+            <li><Link to="/reviews" className="hover:text-gold transition-colors">Reviews</Link></li>
             <li><Link to="/knowledge-hub" className="hover:text-gold transition-colors">Knowledge Hub</Link></li>
             <li><Link to="/gallery" className="hover:text-gold transition-colors">Gallery</Link></li>
           </ul>
@@ -38,9 +45,9 @@ export default function Footer() {
         <div>
           <h4 className="eyebrow mb-4">Contact</h4>
           <ul className="space-y-3 text-sm text-sage">
-            <li>Nilgiris, Tamil Nadu, India</li>
-            <li>hello@sarckfusion.com</li>
-            <li>+91 00000 00000</li>
+            <li>79/967 Pudhu Nagar, Wood Cock Rd, Ooty &ndash; 643001</li>
+            <li>sarckfusion@gmail.com</li>
+            <li>+91 90470 08907</li>
           </ul>
         </div>
 

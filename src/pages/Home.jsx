@@ -21,11 +21,9 @@ export default function Home() {
           </Reveal>
           <Reveal delay={100}>
             <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] text-mist max-w-4xl">
-              Growing Health.
+              Together We Grow,
               <br />
-              <span className="italic text-gold">Cultivating Trust.</span>
-              <br />
-              Inspiring Sustainable Agriculture.
+              <span className="italic text-gold">Together We Prosper.</span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
@@ -37,11 +35,11 @@ export default function Home() {
           </Reveal>
           <Reveal delay={300}>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/products" className="btn-primary">
-                Explore Products
+              <Link to="/order" className="btn-primary">
+                Place an Order
               </Link>
-              <Link to="/about" className="btn-secondary">
-                Our Story
+              <Link to="/products" className="btn-secondary">
+                Explore Products
               </Link>
             </div>
           </Reveal>
@@ -153,6 +151,39 @@ export default function Home() {
 
       <ContourDivider />
 
+      {/* VIDEO */}
+      <section className="section-pad bg-ink">
+        <Reveal>
+          <p className="eyebrow mb-4 text-center">See It For Yourself</p>
+          <h2 className="font-display text-4xl md:text-5xl text-mist text-center mb-12 max-w-2xl mx-auto">
+            A Walk Through the Farm
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden glass aspect-video relative group cursor-pointer">
+            {/* Placeholder — replace this div with a real <video> tag or a
+                YouTube/Vimeo <iframe> embed once footage is ready. */}
+            <img
+              src="https://picsum.photos/seed/sarck-video/1600/900"
+              alt="Farm walkthrough video placeholder"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-ink/40 flex items-center justify-center">
+              <span className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" className="w-8 h-8 fill-ink ml-1">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </div>
+            <p className="absolute bottom-4 left-4 text-mist/80 text-xs">
+              Video placeholder — add your farm walkthrough here
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <ContourDivider flip />
+
       {/* TESTIMONIALS */}
       <section className="section-pad bg-forest">
         <Reveal>
@@ -175,6 +206,13 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={200}>
+          <div className="mt-10 text-center">
+            <Link to="/reviews" className="text-gold text-sm hover:underline">
+              Read All Reviews &rarr;
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       {/* CONTACT CTA */}

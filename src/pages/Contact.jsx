@@ -1,5 +1,33 @@
 import { useState } from 'react'
 import { Reveal } from '../components/Reveal.jsx'
+import Accordion from '../components/Accordion.jsx'
+
+const FAQS = [
+  {
+    q: 'Do you ship outside the Nilgiris / Tamil Nadu?',
+    a: 'Yes, we ship across India for most product categories. Delivery time and cost depend on your location — reach out via WhatsApp or the form below for a quote to your pincode.',
+  },
+  {
+    q: 'What proof do you have that products are organic / chemical-free?',
+    a: 'We follow chemical-free growing practices across the farm. Formal certification details (India Organic / FSSAI) are listed on our Products page — ask us for the current certificate copy if you need it for records.',
+  },
+  {
+    q: 'Is there a minimum order quantity?',
+    a: 'For regular retail orders, no — order as little as you like. For wholesale enquiries, minimum quantities vary by product; use the Wholesale tab on our Order page and we\'ll confirm specifics.',
+  },
+  {
+    q: 'Can I get a free sample before ordering in bulk?',
+    a: 'Yes — use the "Free Sample" tab on our Order page. We\'ll arrange a small sample delivery so you can check quality before committing to a larger order.',
+  },
+  {
+    q: 'What payment methods do you accept?',
+    a: 'Demo answer — replace with your real payment options (UPI, bank transfer, cash on delivery, etc.) once finalized.',
+  },
+  {
+    q: 'Do you offer returns or replacements?',
+    a: 'Demo answer — replace with your real returns policy once finalized, especially important for perishable produce.',
+  },
+]
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
@@ -36,7 +64,8 @@ export default function Contact() {
             <div className="glass rounded-2xl p-7">
               <h3 className="eyebrow mb-3">Address</h3>
               <p className="text-mist">Sarck Fusion Private Limited</p>
-              <p className="text-sage text-sm mt-1">The Nilgiris, Tamil Nadu, India</p>
+              <p className="text-sage text-sm mt-1">79/967 Pudhu Nagar, Wood Cock Rd</p>
+              <p className="text-sage text-sm">Ooty &ndash; 643001, Tamil Nadu, India</p>
             </div>
             <div className="glass rounded-2xl p-7">
               <h3 className="eyebrow mb-3">Business Hours</h3>
@@ -47,10 +76,10 @@ export default function Contact() {
             </div>
             <div className="glass rounded-2xl p-7">
               <h3 className="eyebrow mb-3">Reach Us Directly</h3>
-              <p className="text-sage text-sm">hello@sarckfusion.com</p>
-              <p className="text-sage text-sm mt-1">+91 00000 00000</p>
+              <p className="text-sage text-sm">sarckfusion@gmail.com</p>
+              <p className="text-sage text-sm mt-1">+91 90470 08907</p>
               <a
-                href="https://wa.me/910000000000"
+                href="https://wa.me/919047008907"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-4 text-gold text-sm hover:underline"
@@ -59,12 +88,17 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* MAP PLACEHOLDER */}
-            <div className="rounded-2xl overflow-hidden aspect-video glass flex items-center justify-center">
-              <div className="text-center px-6">
-                <p className="text-sage text-sm">Google Maps embed placeholder</p>
-                <p className="text-sage/60 text-xs mt-1">Add your farm's map embed code here</p>
-              </div>
+            {/* MAP — embedded via address text, no API key or coordinates needed */}
+            <div className="rounded-2xl overflow-hidden aspect-video glass">
+              <iframe
+                title="Sarck Fusion location map"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=79%2F967+Pudhu+Nagar%2C+Wood+Cock+Rd%2C+Ooty%2C+Tamil+Nadu+643001&output=embed"
+              />
             </div>
           </div>
         </Reveal>
@@ -119,6 +153,21 @@ export default function Contact() {
                 </button>
               </form>
             )}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-pad !pt-4 bg-forest">
+        <Reveal>
+          <p className="eyebrow mb-4 text-center">FAQ</p>
+          <h2 className="font-display text-3xl md:text-4xl text-mist text-center mb-12">
+            Common Questions
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="max-w-2xl mx-auto">
+            <Accordion items={FAQS} />
           </div>
         </Reveal>
       </section>

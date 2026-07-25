@@ -4,17 +4,25 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppFloat from './components/WhatsAppFloat.jsx'
 import BackToTop from './components/BackToTop.jsx'
+import NewsletterPopup from './components/NewsletterPopup.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Products from './pages/Products.jsx'
+import Order from './pages/Order.jsx'
+import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
+import Reviews from './pages/Reviews.jsx'
 import KnowledgeHub from './pages/KnowledgeHub.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Contact from './pages/Contact.jsx'
 
 const TITLES = {
-  '/': 'Sarck Fusion | Growing Health. Cultivating Trust.',
+  '/': 'Sarck Fusion | Together We Grow, Together We Prosper',
   '/about': 'About Us | Sarck Fusion',
   '/products': 'Products | Sarck Fusion',
+  '/order': 'Place an Order | Sarck Fusion',
+  '/blog': 'Blog | Sarck Fusion',
+  '/reviews': 'Reviews | Sarck Fusion',
   '/knowledge-hub': 'Knowledge Hub | Sarck Fusion',
   '/gallery': 'Gallery | Sarck Fusion',
   '/contact': 'Contact | Sarck Fusion',
@@ -39,6 +47,10 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/order" element={<Order />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/reviews" element={<Reviews />} />
           <Route path="/knowledge-hub" element={<KnowledgeHub />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
@@ -47,6 +59,7 @@ export default function App() {
       <Footer />
       <WhatsAppFloat />
       <BackToTop />
+      <NewsletterPopup />
     </div>
   )
 }

@@ -19,6 +19,17 @@ export default function Products() {
           <p className="mt-5 text-sage max-w-lg">
             Ten categories, one standard: grown without shortcuts, in the soil of the Nilgiris.
           </p>
+          <a
+            href="https://wa.me/919047008907?text=Hi%20Sarck%20Fusion%2C%20could%20you%20share%20your%20full%20product%20catalog%20and%20pricing%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-6 btn-secondary !border-[#25D366]/40 hover:!text-[#25D366] hover:!border-[#25D366]"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#25D366]">
+              <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.94-9.9-9.94z" />
+            </svg>
+            Get Full Catalog on WhatsApp
+          </a>
         </Reveal>
       </section>
 
@@ -38,7 +49,10 @@ export default function Products() {
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="font-display text-xl text-mist">{cat.name}</h3>
                   <p className="text-sage text-sm mt-2 flex-1">{cat.tagline}</p>
-                  <span className="mt-4 text-gold text-sm tracking-wide">Demo listing &rarr;</span>
+                  <div className="flex items-center justify-between mt-4">
+                    <span className="text-gold text-sm font-semibold">{cat.price}</span>
+                    <span className="text-sage/70 text-xs">Demo pricing</span>
+                  </div>
                 </div>
               </div>
             </Reveal>
