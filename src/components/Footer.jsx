@@ -17,9 +17,11 @@ export default function Footer() {
       <div className="section-pad !py-16 grid md:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-12">
         <div>
           <div className="flex items-center gap-3">
-            <span className="w-12 h-12 rounded-full bg-mist p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-              <img src="/logo.jpg" alt="Sarck Fusion Private Limited" className="w-full h-full object-contain rounded-full" />
-            </span>
+            <img
+              src="/logo.png"
+              alt="Sarck Fusion Private Limited"
+              className="w-14 h-14 object-contain shrink-0"
+            />
             <span className="font-display text-2xl text-mist">
               Sarck <span className="text-gold italic">Fusion</span>
             </span>

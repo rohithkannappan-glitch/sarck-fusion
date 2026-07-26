@@ -7,6 +7,18 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
+// Minimal markdown: only handles **bold** segments, nothing else.
+function renderWithBold(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i} className="text-mist font-semibold">{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    )
+  )
+}
+
 export default function BlogPost() {
   const { slug } = useParams()
   const post = posts.find((p) => p.slug === slug)
@@ -42,7 +54,7 @@ export default function BlogPost() {
         <Reveal delay={100}>
           <div className="max-w-2xl space-y-6 text-sage text-lg leading-relaxed">
             {post.content.map((para, i) => (
-              <p key={i}>{para}</p>
+              <p key={i}>{renderWithBold(para)}</p>
             ))}
           </div>
         </Reveal>

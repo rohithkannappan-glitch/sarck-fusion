@@ -22,6 +22,12 @@ export default function About() {
               preserving the environment for future generations.
             </p>
             <p>
+              <strong className="text-mist">Where it comes from:</strong> vegetables, fruits,
+              spices, tea and coffee are grown on our own farms in the Nilgiris. Meat is sourced
+              from trusted local partner farms and hygienically processed on order. Every batch
+              can be traced back to where it was grown or reared.
+            </p>
+            <p>
               Our vision is to become a trusted name in organic agriculture by combining
               traditional farming wisdom with modern agricultural techniques.
             </p>

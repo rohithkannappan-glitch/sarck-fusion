@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
+// Keep the main menu short — Blog, Reviews, Knowledge Hub and Gallery are
+// still live and linked from the footer, just not up here.
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
   { to: '/products', label: 'Products' },
-  { to: '/order', label: 'Order' },
-  { to: '/blog', label: 'Blog' },
-  { to: '/reviews', label: 'Reviews' },
-  { to: '/knowledge-hub', label: 'Knowledge Hub' },
-  { to: '/gallery', label: 'Gallery' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -31,9 +28,11 @@ export default function Navbar() {
     >
       <nav className="flex items-center justify-between px-6 md:px-12 lg:px-20">
         <NavLink to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
-          <span className="w-11 h-11 rounded-full bg-mist p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-            <img src="/logo.jpg" alt="Sarck Fusion Private Limited" className="w-full h-full object-contain rounded-full" />
-          </span>
+          <img
+            src="/logo.png"
+            alt="Sarck Fusion Private Limited"
+            className="w-12 h-12 object-contain shrink-0"
+          />
           <span className="font-display text-xl tracking-wide text-mist hidden sm:inline">
             Sarck <span className="text-gold italic">Fusion</span>
           </span>
@@ -53,9 +52,14 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <NavLink to="/contact" className="btn-primary !py-2.5 !px-5 text-sm whitespace-nowrap">
-            Get in Touch
-          </NavLink>
+          <a
+            href="https://wa.me/919047008907?text=Hi%20Sarck%20Fusion%2C%20I%27d%20like%20to%20place%20an%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary !py-2.5 !px-5 text-sm whitespace-nowrap"
+          >
+            Order on WhatsApp
+          </a>
         </div>
 
         <button
@@ -86,6 +90,15 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <a
+            href="https://wa.me/919047008907?text=Hi%20Sarck%20Fusion%2C%20I%27d%20like%20to%20place%20an%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary justify-center !py-2.5 text-sm"
+            onClick={() => setOpen(false)}
+          >
+            Order on WhatsApp
+          </a>
         </div>
       )}
     </header>

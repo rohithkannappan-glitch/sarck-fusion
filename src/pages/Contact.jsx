@@ -97,7 +97,7 @@ export default function Contact() {
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=79%2F967+Pudhu+Nagar%2C+Wood+Cock+Rd%2C+Ooty%2C+Tamil+Nadu+643001&output=embed"
+                src="https://www.google.com/maps?q=11.063087,76.942046&z=16&output=embed"
               />
             </div>
           </div>

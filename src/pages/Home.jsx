@@ -20,27 +20,28 @@ export default function Home() {
             <p className="eyebrow mb-6">Sarck Fusion Private Limited &middot; The Nilgiris</p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] text-mist max-w-4xl">
-              Together We Grow,
+            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.08] text-mist max-w-3xl">
+              Organic vegetables, fruits, spices, tea, coffee & meat —
               <br />
-              <span className="italic text-gold">Together We Prosper.</span>
+              <span className="italic text-gold">grown and sourced in the Nilgiris.</span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-8 text-sage text-lg max-w-xl leading-relaxed">
-              A premium agricultural brand rooted in the hills of the Nilgiris — combining
-              traditional farming wisdom with modern technique to grow food, and trust, that
-              lasts.
+              Fresh, traceable produce from our own farms and trusted local partners —
+              delivered to your door.
             </p>
           </Reveal>
           <Reveal delay={300}>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/order" className="btn-primary">
-                Place an Order
-              </Link>
-              <Link to="/products" className="btn-secondary">
-                Explore Products
-              </Link>
+            <div className="mt-10">
+              <a
+                href="https://wa.me/919047008907?text=Hi%20Sarck%20Fusion%2C%20I%27d%20like%20to%20place%20an%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Order Enquiry on WhatsApp
+              </a>
             </div>
           </Reveal>
         </div>
@@ -56,9 +57,9 @@ export default function Home() {
       {/* FEATURED PRODUCTS */}
       <section className="section-pad bg-forest">
         <Reveal>
-          <p className="eyebrow mb-4">What We Grow</p>
+          <p className="eyebrow mb-4">Shop by Category</p>
           <h2 className="font-display text-4xl md:text-5xl text-mist max-w-2xl">
-            Featured Categories
+            What We Sell
           </h2>
         </Reveal>
 
@@ -151,35 +152,23 @@ export default function Home() {
 
       <ContourDivider />
 
-      {/* VIDEO */}
+      {/* TRUST STRIP */}
       <section className="section-pad bg-ink">
-        <Reveal>
-          <p className="eyebrow mb-4 text-center">See It For Yourself</p>
-          <h2 className="font-display text-4xl md:text-5xl text-mist text-center mb-12 max-w-2xl mx-auto">
-            A Walk Through the Farm
-          </h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden glass aspect-video relative group cursor-pointer">
-            {/* Placeholder — replace this div with a real <video> tag or a
-                YouTube/Vimeo <iframe> embed once footage is ready. */}
-            <img
-              src="https://picsum.photos/seed/sarck-video/1600/900"
-              alt="Farm walkthrough video placeholder"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-ink/40 flex items-center justify-center">
-              <span className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <svg viewBox="0 0 24 24" className="w-8 h-8 fill-ink ml-1">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-            </div>
-            <p className="absolute bottom-4 left-4 text-mist/80 text-xs">
-              Video placeholder — add your farm walkthrough here
-            </p>
-          </div>
-        </Reveal>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { title: 'Locally Grown', desc: 'Sourced from our own farms and trusted local partners in the Nilgiris.' },
+            { title: 'Certified Organic', desc: 'India Organic (NPOP) & FSSAI registered — see certificates on Products.' },
+            { title: 'Cash / UPI on Delivery', desc: 'Pay by UPI, card, or cash when your order arrives.' },
+            { title: 'Local Delivery', desc: 'Delivered across the Nilgiris; ask about your area on WhatsApp.' },
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={i * 60}>
+              <div className="glass rounded-2xl p-6 h-full">
+                <h3 className="font-display text-lg text-gold">{item.title}</h3>
+                <p className="text-sage text-sm mt-2">{item.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <ContourDivider flip />
